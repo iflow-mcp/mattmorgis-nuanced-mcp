@@ -11,11 +11,7 @@ from typing import Dict, Optional, Any, List, Set, Tuple
 import glob
 
 # Create an MCP server
-mcp = FastMCP(
-    "Nuanced",
-    dependencies=["nuanced"],
-    description="Code call graph analysis using nuanced",
-)
+mcp = FastMCP("Nuanced")
 
 # Store the code graphs as global variables to reuse across requests
 _code_graphs = {}
@@ -801,5 +797,9 @@ Please provide a thorough analysis to help me make informed decisions about modi
 """
 
 
-if __name__ == "__main__":
+def main():
+    """Main entry point for the MCP server."""
     mcp.run()
+
+if __name__ == "__main__":
+    main()
